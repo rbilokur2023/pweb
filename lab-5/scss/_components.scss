@@ -1,0 +1,341 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+// ---------- Brand ----------
+.brand {
+  &__name {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  &__slogan {
+    font-size: 0.8125rem;
+    color: v.$color-muted;
+  }
+}
+
+// ---------- Navigation (Flexbox) ----------
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @include m.respond-to(v.$bp-tablet) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: v.$space-lg;
+  }
+
+  &__link {
+    padding-block: v.$space-xs;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+
+    &:hover,
+    &--active {
+      color: v.$color-primary;
+      border-bottom-color: v.$color-primary;
+    }
+
+    &--active {
+      font-weight: 700;
+    }
+  }
+}
+
+// ---------- Button ----------
+.button {
+  display: inline-block;
+  padding: 12px v.$space-lg;
+  font-weight: 700;
+  color: v.$color-white;
+  background-color: v.$color-primary;
+  border: 0;
+  border-radius: v.$radius;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+
+  &:hover {
+    background-color: v.$color-primary-dark;
+    transform: translateY(-2px);
+  }
+}
+
+// ---------- Card (Flexbox всередині) ----------
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-xs;
+  padding: v.$space-md;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: v.$color-primary;
+    box-shadow: 0 6px 14px rgba(20, 33, 61, 0.12);
+  }
+
+  &__label,
+  &__note {
+    font-size: 0.8125rem;
+    color: v.$color-muted;
+  }
+
+  &__value {
+    font-weight: 700;
+
+    &--lg {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  &__text {
+    font-size: 0.875rem;
+    color: v.$color-muted;
+  }
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 2px 12px;
+  font-size: 0.8125rem;
+  border-radius: v.$space-xs;
+
+  &--ok {
+    color: v.$color-success;
+    background-color: v.$color-success-bg;
+  }
+}
+
+// ---------- Grid-сітки ----------
+.monitoring-grid {
+  @include m.responsive-grid(2, 5);
+}
+
+.services-grid {
+  @include m.responsive-grid(2, 4);
+}
+
+// ---------- Warning ----------
+.warning {
+  width: 100%;
+  margin-block: v.$space-sm;
+  padding: v.$space-md;
+  background-color: v.$color-danger-bg;
+  border: 1px solid v.$color-danger-border;
+  border-radius: v.$radius;
+
+  &__title {
+    margin-bottom: v.$space-xs;
+    font-size: 1.375rem;
+    color: v.$color-danger;
+  }
+
+  &__text {
+    font-size: 0.875rem;
+  }
+}
+
+// ---------- Таблиця ----------
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+
+  th,
+  td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid v.$color-border;
+  }
+
+  th {
+    background-color: v.$color-table-head;
+  }
+}
+
+.text-ok {
+  color: v.$color-success;
+}
+
+.text-danger {
+  color: v.$color-danger;
+}
+
+.text-bold {
+  font-weight: 700;
+}
+
+// ---------- Форма (Grid + Flexbox) ----------
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-desktop) {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-md;
+
+    @include m.respond-to(v.$bp-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-xs;
+  }
+
+  &__description {
+    @include m.respond-to(v.$bp-tablet) {
+      grid-column: 1 / -1;
+    }
+
+    @include m.respond-to(v.$bp-desktop) {
+      grid-column: auto;
+    }
+  }
+
+  &__label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  &__required {
+    color: v.$color-danger;
+  }
+
+  &__control {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 12px;
+    color: v.$color-text;
+    background-color: v.$color-white;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius;
+
+    &:focus {
+      outline: 2px solid v.$color-primary;
+      outline-offset: 0;
+    }
+
+    &--textarea {
+      min-height: 132px;
+      resize: vertical;
+    }
+  }
+
+  &__submit {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+// ---------- Лабораторна 5: датчики шуму ----------
+.badge {
+  &--warning {
+    color: v.$color-warning;
+    background-color: v.$color-warning-bg;
+  }
+
+  &--critical {
+    color: v.$color-danger;
+    background-color: v.$color-danger-bg;
+  }
+}
+
+.sensors-grid {
+  @include m.responsive-grid(2, 3);
+}
+
+.sensors-subtitle {
+  margin: v.$space-lg 0 v.$space-sm;
+  font-size: 1.125rem;
+}
+
+// Колір лівої смужки залежить від статусу (класи normal / warning / critical)
+.sensor-card {
+  border-left: 4px solid v.$color-border;
+
+  &.normal {
+    border-left-color: v.$color-success;
+  }
+
+  &.warning {
+    border-left-color: v.$color-warning;
+  }
+
+  &.critical {
+    border-left-color: v.$color-danger;
+    background-color: v.$color-danger-bg;
+  }
+}
+
+.sensor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: v.$space-md;
+  margin-bottom: v.$space-md;
+
+  &__check {
+    display: flex;
+    align-items: center;
+    gap: v.$space-sm;
+    padding-block: 10px;
+  }
+
+  &__stat {
+    padding-block: 10px;
+    font-size: 0.875rem;
+    color: v.$color-muted;
+  }
+}
+
+.measure-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+  }
+}
+
+.measure-message {
+  margin-top: v.$space-sm;
+  min-height: 1.5em;
+  font-size: 0.875rem;
+
+  &--ok {
+    color: v.$color-success;
+  }
+
+  &--error {
+    color: v.$color-danger;
+  }
+}
