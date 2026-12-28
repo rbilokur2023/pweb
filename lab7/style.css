@@ -1,0 +1,8 @@
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem}
+.sensor-filters{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.sensor-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.sensor-card{padding:1rem;border:1px solid #8886;border-radius:8px}
+.sensor-card--normal{border-left:4px solid green}
+.sensor-card--warning{border-left:4px solid orange}
+.sensor-card--critical{border-left:4px solid red}

@@ -1,0 +1,1 @@
+{"name":"lab8","scripts":{"build":"tsc"},"devDependencies":{"typescript":"^5"}}
