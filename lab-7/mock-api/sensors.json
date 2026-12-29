@@ -1,0 +1,8 @@
+[
+  { "name": "Сенсор Центр",      "district": "Галицький",      "noiseLevel": 72, "status": "active" },
+  { "name": "Сенсор Сихів",      "district": "Сихівський",     "noiseLevel": 58, "status": "active" },
+  { "name": "Сенсор Левандівка", "district": "Залізничний",    "noiseLevel": 76, "status": "inactive" },
+  { "name": "Сенсор Підзамче",   "district": "Шевченківський", "noiseLevel": 69, "status": "active" },
+  { "name": "Сенсор Личаків",    "district": "Личаківський",   "noiseLevel": 81, "status": "active" },
+  { "name": "Сенсор Наукова",    "district": "Франківський",   "noiseLevel": 64, "status": "inactive" }
+]

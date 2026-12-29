@@ -1,0 +1,12 @@
+{
+  "name": "acoustic-watch",
+  "version": "1.0.0",
+  "description": "Лабораторна робота 8: TypeScript + API",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

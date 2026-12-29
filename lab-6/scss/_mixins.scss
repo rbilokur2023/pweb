@@ -1,0 +1,36 @@
+@use "variables" as v;
+
+// 1. Media query (Mobile First: min-width)
+@mixin respond-to($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+// 2. Центрування через Flexbox
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// 3. Контейнер
+@mixin container {
+  width: min(100% - 32px, v.$container-max);
+  margin-inline: auto;
+}
+
+// 4. Адаптивна Grid-сітка: 1 колонка -> tablet -> desktop
+@mixin responsive-grid($cols-tablet, $cols-desktop, $gap: v.$space-md) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $gap;
+
+  @include respond-to(v.$bp-tablet) {
+    grid-template-columns: repeat($cols-tablet, 1fr);
+  }
+
+  @include respond-to(v.$bp-desktop) {
+    grid-template-columns: repeat($cols-desktop, 1fr);
+  }
+}

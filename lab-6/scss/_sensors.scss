@@ -1,0 +1,190 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+// SVG-іконки (маски): колір береться з currentColor
+$icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+$icon-building: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='1'/%3E%3Cpath d='M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2'/%3E%3C/svg%3E");
+$icon-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4'/%3E%3C/svg%3E");
+
+// Статуси: назва, колір тексту, колір фону бейджа
+$status-themes: (
+  ("normal", v.$color-success, v.$color-success-bg),
+  ("warning", v.$color-warning, v.$color-warning-bg),
+  ("critical", v.$color-danger, v.$color-danger-bg),
+  ("active", v.$color-success, v.$color-success-bg),
+  ("inactive", v.$color-muted, #eceff3)
+);
+
+@mixin icon($image) {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: $image center / contain no-repeat;
+  mask: $image center / contain no-repeat;
+}
+
+// ---------- Секція «Активні сенсори» ----------
+.active-sensors {
+  margin-block: v.$space-lg;
+  padding: v.$space-lg;
+  background-color: v.$color-white;
+  border: 1px solid v.$color-border;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(20, 33, 61, 0.05);
+
+  &__title {
+    margin-bottom: v.$space-xs;
+    font-size: 1.75rem;
+  }
+
+  &__lead {
+    margin-bottom: v.$space-lg;
+    color: v.$color-muted;
+  }
+}
+
+// ---------- Фільтри ----------
+.sensor-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: v.$space-md v.$space-lg;
+  margin-bottom: v.$space-lg;
+  padding: v.$space-md;
+  background-color: #f1f7f4;
+  border: 1px solid #d9e6df;
+  border-radius: 8px;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-xs;
+    width: min(100%, 320px);
+    font-weight: 700;
+    color: #1d4d33;
+  }
+
+  &__check {
+    display: flex;
+    align-items: center;
+    gap: v.$space-sm;
+    padding-block: 10px;
+  }
+
+  &__hint {
+    flex-basis: 100%;
+    font-size: 0.75rem;
+    color: v.$color-muted;
+  }
+}
+
+.sensor-status {
+  min-height: 1.5em;
+  margin-bottom: v.$space-sm;
+  font-size: 0.875rem;
+  color: v.$color-muted;
+
+  &--error {
+    color: v.$color-danger;
+  }
+}
+
+// ---------- Список і картки ----------
+.sensor-list {
+  @include m.responsive-grid(2, 2);
+}
+
+.sensor-card {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+  padding: v.$space-md 20px;
+  background-color: v.$color-white;
+  border: 1px solid v.$color-border;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(20, 33, 61, 0.1);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$space-md;
+  }
+
+  &__id {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: v.$space-xs 12px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    border-radius: 999px;
+
+    &::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background-color: currentColor;
+      border-radius: 50%;
+    }
+  }
+
+  &__line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: v.$color-muted;
+
+    &::before {
+      @include icon($icon-pin);
+    }
+
+    &--location::before {
+      @include icon($icon-building);
+    }
+  }
+
+  &__level {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: v.$space-xs;
+    padding-top: 12px;
+    border-top: 1px solid v.$color-border;
+    color: v.$color-muted;
+
+    &::before {
+      @include icon($icon-wave);
+    }
+  }
+
+  &__value {
+    margin-left: v.$space-xs;
+    font-weight: 700;
+  }
+}
+
+@each $name, $color, $bg in $status-themes {
+  .sensor-card--#{$name} {
+    .sensor-card__badge {
+      color: $color;
+      background-color: $bg;
+    }
+
+    .sensor-card__value {
+      color: $color;
+    }
+  }
+}
